@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "locale": "fr-FR",
+  "time": {
+    "use_24h": true,
+    "show_seconds": true,
+    "date_format": "EEEE d MMMM yyyy"
+  },
+  "window": {
+    "width": 480,
+    "height": 260,
+    "always_on_top": false,
+    "decorations": true,
+    "fullscreen": false
+  },
+  "theme": {
+    "active": "assets/themes/nord.json"
+  },
+  "clocks": [
+    {
+      "label": "Local",
+      "timezone": "local",
+      "enabled": true
+    },
+    {
+      "label": "Paris",
+      "timezone": "Europe/Paris",
+      "enabled": true
+    }
+  ],
+  "font": {
+    "family_path": null,
+    "size_main": 64,
+    "size_date": 18
+  }
+}

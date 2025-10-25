@@ -1,0 +1,12 @@
+{
+  "name": "Pro Light",
+  "background": { "kind": "solid", "color": "#FFFFFF" },
+  "foreground": {
+    "time_color": "#0B1220",
+    "date_color": "#5B6678",
+    "accent_color": "#2563EB"
+  },
+  "layout": { "padding": 20, "spacing": 10, "corner_radius": 12, "shadow": false },
+  "clock_style": { "digit_spacing": 2, "colon_blink": false, "align": "center" }
+}
+

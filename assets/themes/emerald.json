@@ -1,0 +1,12 @@
+{
+  "name": "Emerald",
+  "background": { "kind": "solid", "color": "#0F172A" },
+  "foreground": {
+    "time_color": "#A7F3D0",
+    "date_color": "#D1FAE5",
+    "accent_color": "#10B981"
+  },
+  "layout": { "padding": 18, "spacing": 8, "corner_radius": 12, "shadow": true },
+  "clock_style": { "digit_spacing": 2, "colon_blink": true, "align": "center" }
+}
+

@@ -1,0 +1,12 @@
+{
+  "name": "Light",
+  "background": { "kind": "solid", "color": "#FFFFFF" },
+  "foreground": {
+    "time_color": "#0B1220",
+    "date_color": "#3C4858",
+    "accent_color": "#2563EB"
+  },
+  "layout": { "padding": 16, "spacing": 8, "corner_radius": 12, "shadow": false },
+  "clock_style": { "digit_spacing": 2, "colon_blink": false, "align": "center" }
+}
+

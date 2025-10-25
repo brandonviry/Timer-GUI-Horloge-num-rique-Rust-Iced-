@@ -1,0 +1,12 @@
+{
+  "name": "Cyberpunk",
+  "background": { "kind": "solid", "color": "#0B0F1A" },
+  "foreground": {
+    "time_color": "#E11D48",
+    "date_color": "#22D3EE",
+    "accent_color": "#7C3AED"
+  },
+  "layout": { "padding": 20, "spacing": 10, "corner_radius": 14, "shadow": true },
+  "clock_style": { "digit_spacing": 2, "colon_blink": true, "align": "center" }
+}
+

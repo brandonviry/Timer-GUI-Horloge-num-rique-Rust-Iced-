@@ -1,0 +1,12 @@
+{
+  "name": "Gruvbox Dark",
+  "background": { "kind": "solid", "color": "#282828" },
+  "foreground": {
+    "time_color": "#EBDBB2",
+    "date_color": "#A89984",
+    "accent_color": "#FE8019"
+  },
+  "layout": { "padding": 18, "spacing": 8, "corner_radius": 8, "shadow": true },
+  "clock_style": { "digit_spacing": 2, "colon_blink": true, "align": "center" }
+}
+

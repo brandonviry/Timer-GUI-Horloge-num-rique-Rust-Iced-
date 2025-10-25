@@ -1,0 +1,12 @@
+{
+  "name": "Nord",
+  "background": { "kind": "solid", "color": "#2E3440" },
+  "foreground": {
+    "time_color": "#ECEFF4",
+    "date_color": "#D8DEE9",
+    "accent_color": "#88C0D0"
+  },
+  "layout": { "padding": 18, "spacing": 8, "corner_radius": 10, "shadow": true },
+  "clock_style": { "digit_spacing": 2, "colon_blink": true, "align": "center" }
+}
+

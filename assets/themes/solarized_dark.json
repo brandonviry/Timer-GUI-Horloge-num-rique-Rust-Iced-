@@ -1,0 +1,12 @@
+{
+  "name": "Solarized Dark",
+  "background": { "kind": "solid", "color": "#002B36" },
+  "foreground": {
+    "time_color": "#EEE8D5",
+    "date_color": "#93A1A1",
+    "accent_color": "#268BD2"
+  },
+  "layout": { "padding": 18, "spacing": 8, "corner_radius": 8, "shadow": true },
+  "clock_style": { "digit_spacing": 2, "colon_blink": false, "align": "center" }
+}
+
