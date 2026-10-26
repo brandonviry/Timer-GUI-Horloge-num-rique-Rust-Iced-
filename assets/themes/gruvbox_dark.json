@@ -1,12 +1,17 @@
 {
-  "name": "Gruvbox Dark",
-  "background": { "kind": "solid", "color": "#282828" },
+  "name": "Gruvbox Warm",
+  "background": {
+    "kind": "linear_gradient",
+    "color": "#282828",
+    "from": "#1D2021",
+    "to": "#32302F",
+    "angle": 135
+  },
   "foreground": {
-    "time_color": "#EBDBB2",
-    "date_color": "#A89984",
+    "time_color": "#FBF1C7",
+    "date_color": "#D5C4A1",
     "accent_color": "#FE8019"
   },
-  "layout": { "padding": 18, "spacing": 8, "corner_radius": 8, "shadow": true },
+  "layout": { "padding": 24, "spacing": 14, "corner_radius": 14, "shadow": true },
   "clock_style": { "digit_spacing": 2, "colon_blink": true, "align": "center" }
 }
-

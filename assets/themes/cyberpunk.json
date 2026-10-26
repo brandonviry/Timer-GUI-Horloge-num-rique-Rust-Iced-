@@ -1,12 +1,17 @@
 {
-  "name": "Cyberpunk",
-  "background": { "kind": "solid", "color": "#0B0F1A" },
-  "foreground": {
-    "time_color": "#E11D48",
-    "date_color": "#22D3EE",
-    "accent_color": "#7C3AED"
+  "name": "Cyberpunk 2077",
+  "background": {
+    "kind": "linear_gradient",
+    "color": "#0B0F1A",
+    "from": "#070913",
+    "to": "#1E1035",
+    "angle": 130
   },
-  "layout": { "padding": 20, "spacing": 10, "corner_radius": 14, "shadow": true },
-  "clock_style": { "digit_spacing": 2, "colon_blink": true, "align": "center" }
+  "foreground": {
+    "time_color": "#F43F5E",
+    "date_color": "#22D3EE",
+    "accent_color": "#A855F7"
+  },
+  "layout": { "padding": 24, "spacing": 14, "corner_radius": 18, "shadow": true },
+  "clock_style": { "digit_spacing": 3, "colon_blink": true, "align": "center" }
 }
-

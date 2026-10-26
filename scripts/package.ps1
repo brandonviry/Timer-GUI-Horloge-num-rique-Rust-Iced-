@@ -1,5 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
+Get-Process -Name 'timer_gui' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+
 Write-Host 'Building release (cargo build --release)...'
 cargo build --release
 
@@ -16,4 +18,3 @@ Copy-Item -Force 'config.json' $app
 
 Write-Host 'Done.'
 Write-Host "Open: $app"
-

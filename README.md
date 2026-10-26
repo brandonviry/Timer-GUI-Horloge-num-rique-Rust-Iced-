@@ -1,54 +1,72 @@
-﻿# Timer GUI — Horloge numérique Rust (Iced)
+# Timer GUI — Horloge numérique Studio en Rust (Iced) — v2.0
 
-Application d’horloge GUI en Rust, propre et modulaire, avec personnalisation complète via JSON: thèmes (couleurs), typographie, mise en page, et horloges « monde » (fuseaux IANA). Build utilisateur prêt à l’emploi + plusieurs thèmes inclus.
+Application d’horloge numérique et tableau de bord d’horloges mondiales en Rust (**Iced 0.12 / WGPU**), dotée d’une interface **Studio Glassmorphique** entièrement **responsive** (mise à l’échelle dynamique jusqu’au plein écran 4K), de thèmes dégradés JSON rechargeables à chaud et d’une barre de contrôle interactive complète.
 
-**Points clés**
-- UI native Iced 0.12 (WGPU), rafraîchissement 1s.
-- Thèmes JSON changeables à chaud (édition de fichier).
-- Horloge locale + date + horloges « monde ».
-- Binaire Windows « GUI app » (aucune console en Release).
+**Points clés (v2.0)**
+- **Design Studio & Glassmorphisme** : Tuiles numériques en relief (`HH` / `MM` / `:SS`), barre de progression fluide de la minute, ombres portées adaptatives et dégradés linéaires.
+- **Mise à l’échelle dynamique (Full-screen Ready)** : Toutes les polices, cartes, marges et bordures s’adaptent automatiquement à la taille de la fenêtre (`F11` Plein écran).
+- **Mode Zen (`✦ ZEN`)** : Bascule instantanée (`Espace` ou `Z`) pour afficher uniquement l’horloge principale en format géant de bureau.
+- **Horloges « monde » enrichies** : Grille adaptative (1 à 4 colonnes) avec badges Jour/Nuit (`☀ JOUR` / `☾ NUIT`), décalage relatif (`+5h`, `-6h`, `Même heure`), changement de jour (`Aujourd'hui`, `Demain`, `Hier`) et tiroir interactif `+ VILLES` (12 métropoles activables en un clic).
+- **Localisation française native** : Formatage complet des jours et des mois en français (`Lundi 26 Octobre 2026`), numéro de semaine et jour de l’année.
+- **Binaire Windows « GUI app »** : Aucune console en mode Release.
 
-## Utilisateur (click-to-use)
+---
 
-- Ouvrir `dist/timer_gui`.
-- Lancer `timer_gui.exe`.
-- Changer de thème: éditer `dist/timer_gui/config.json` et remplacer `theme.active` par l’un des fichiers dans `dist/timer_gui/assets/themes` (ex: `assets/themes/pro_dark.json`). L’application recharge automatiquement en ~1s.
+## 1. Utilisateur (Click-to-use)
 
-Thèmes inclus:
-- Pro Dark, Pro Light, Nord, Dracula, Gruvbox Dark, Solarized Dark/Light, Cyberpunk, Emerald.
+1. Ouvrir le dossier `dist/timer_gui` (ou décompresser `timer_gui.zip` depuis la Release GitHub).
+2. Double-cliquer sur `timer_gui.exe`.
+3. Utiliser directement la **barre d’outils supérieure** ou les **raccourcis clavier** :
+   - **`24H` / `12H`** (touche `H`) : basculer le format de l’heure.
+   - **`:SS`** (touche `S`) : afficher ou masquer les secondes.
+   - **`✦ ZEN`** (touche `Espace` ou `Z`) : activer le mode focus grand format.
+   - **`+ VILLES`** : ouvrir le sélecteur rapide pour afficher/masquer *Paris, Londres, New York, Tokyo, Sydney, Dubaï, Los Angeles, Singapour, Séoul, Montréal, São Paulo, La Réunion*.
+   - **`📌`** : épingler la fenêtre au premier plan (*Always on Top*).
+   - **`⛶ PLEIN ÉCRAN`** (touche `F11` ou `F`) : basculer en plein écran.
+   - **`◀` [ Thème ] `▶`** (touche `T` ou flèches `◀`/`▶`) : changer de thème instantanément.
 
-## Développeur
+Toutes vos préférences sont sauvegardées automatiquement dans `config.json`.
 
-Prérequis: Rust stable via `rustup`.
+### Thèmes inclus (`assets/themes/`)
+- **Nord Aurora** (`nord.json`)
+- **Pro Dark** (`pro_dark.json`)
+- **Cyberpunk 2077** (`cyberpunk.json`)
+- **Dracula Studio** (`dracula.json`)
+- **Emerald Matrix** (`emerald.json`)
+- **Gruvbox Warm** (`gruvbox_dark.json`)
+- **Solarized Deep** (`solarized_dark.json`)
+- **Solarized Ivory** (`solarized_light.json`)
+- **Pro Light** (`pro_light.json`)
+- **Dark Obsidian** (`dark.json`)
+- **Light Pearl** (`light.json`)
 
-- Lancer en dev: `cargo run`
-- Build Release: `cargo build --release`
-- Packager (Windows): `powershell -ExecutionPolicy Bypass -File scripts/package.ps1`
+---
+
+## 2. Développeur
+
+Prérequis : Rust stable via `rustup`.
+
+- **Lancer en dev** : `cargo run`
+- **Exécuter les tests** : `cargo test`
+- **Build Release** : `cargo build --release`
+- **Packager (Windows)** : `powershell -ExecutionPolicy Bypass -File scripts/package.ps1`
   - Produit `dist/timer_gui/` avec `timer_gui.exe`, `assets/`, `config.json`.
 
-Structure:
-- `src/app.rs` — état, messages, update/view, grille d’horloges, styles.
-- `src/config.rs` — modèle + chargement de `config.json` (serde).
-- `src/theme.rs` — thèmes JSON, parsing couleurs hex (#RRGGBB[AA]).
-- `src/timezones.rs` — fuseaux IANA et formatage heure/date.
+### Structure du code
+- `src/main.rs` — Entrée de l’application, configuration initiale de la fenêtre (`min_size`, centrage, `always_on_top`).
+- `src/app.rs` — État, mise à l’échelle dynamique (`ui_scale`/`hero_scale`), barre d’outils, carte Hero, tiroir de villes, grille d’horloges monde et raccourcis clavier.
+- `src/config.rs` — Modèle et chargement/validation de `config.json` (`serde`).
+- `src/theme.rs` — Thèmes JSON, dégradés linéaires, calcul de luminance, glassmorphisme et feuilles de style Iced personnalisées.
+- `src/timezones.rs` — Fuseaux IANA, calcul de `ClockSnapshot` (Jour/Nuit, décalage relatif, UTC), localisation française et catalogue de villes.
 
-## Configuration rapide
+---
 
-`config.json` (extrait):
-- `time.use_24h` (bool), `time.show_seconds` (bool), `time.date_format` (pattern style CLDR mappé vers chrono).
-- `theme.active`: chemin vers un thème JSON.
-- `clocks[]`: `{ label, timezone: "local" | IANA, enabled }`.
-- `window.width/height`, `window.decorations`.
+## 3. Configuration rapide (`config.json`)
 
-## Notes et limites
-- Reload: basé sur l’horodatage de fichiers (polling 1s) — simple et fiable. Passage à `notify` possible.
-- Police custom: support côté config prévu mais non chargé (contrainte Iced 0.12). L’heure utilise `Font::MONOSPACE` pour une stabilité visuelle.
-- Release Windows: console masquée via `#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]` en tête de `src/main.rs`.
+- `time.use_24h` (`bool`), `time.show_seconds` (`bool`), `time.date_format` (pattern CLDR mappé et traduit en français).
+- `window.width` / `window.height`, `window.decorations`, `window.always_on_top`, `window.fullscreen`.
+- `theme.active` : chemin vers le thème JSON actif.
+- `clocks[]` : `{ "label": "Paris", "timezone": "Europe/Paris", "enabled": true }`.
+- `font.size_main` / `font.size_date` : tailles de référence pour la mise à l’échelle dynamique.
 
-Pour plus de détails techniques et la roadmap, voir `CONTEXT.md`.
-
-## Statut des fonctionnalités
-- Fait: UI Iced + horloge locale/date/monde, thèmes JSON (hot‑reload mtime), sélecteur de thème in‑app (persistant), build utilisateur `dist/timer_gui`, binaire Windows sans console.
-- À faire (backlog): watcher `notify`, options fenêtre avancées (always_on_top/plein écran), police custom chargée depuis fichier, fond dégradé.
-
-Détails complets et compatibilité des champs: voir `CONTEXT.md` (sections “Spécification v1.0” et “Compatibilité des champs”).
+Pour l’architecture complète, la spécification v2.0 et la checklist QA, consulter `CONTEXT.md`.

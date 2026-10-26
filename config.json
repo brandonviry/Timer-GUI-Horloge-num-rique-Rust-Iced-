@@ -7,8 +7,8 @@
     "date_format": "EEEE d MMMM yyyy"
   },
   "window": {
-    "width": 480,
-    "height": 260,
+    "width": 1120,
+    "height": 700,
     "always_on_top": false,
     "decorations": true,
     "fullscreen": false
@@ -26,11 +26,26 @@
       "label": "Paris",
       "timezone": "Europe/Paris",
       "enabled": true
+    },
+    {
+      "label": "New York",
+      "timezone": "America/New_York",
+      "enabled": true
+    },
+    {
+      "label": "Tokyo",
+      "timezone": "Asia/Tokyo",
+      "enabled": true
+    },
+    {
+      "label": "Londres",
+      "timezone": "Europe/London",
+      "enabled": true
     }
   ],
   "font": {
     "family_path": null,
-    "size_main": 64,
-    "size_date": 18
+    "size_main": 92,
+    "size_date": 22
   }
 }

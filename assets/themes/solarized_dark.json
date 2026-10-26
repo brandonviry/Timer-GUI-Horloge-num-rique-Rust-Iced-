@@ -1,12 +1,17 @@
 {
-  "name": "Solarized Dark",
-  "background": { "kind": "solid", "color": "#002B36" },
-  "foreground": {
-    "time_color": "#EEE8D5",
-    "date_color": "#93A1A1",
-    "accent_color": "#268BD2"
+  "name": "Solarized Deep",
+  "background": {
+    "kind": "linear_gradient",
+    "color": "#002B36",
+    "from": "#001E27",
+    "to": "#073642",
+    "angle": 135
   },
-  "layout": { "padding": 18, "spacing": 8, "corner_radius": 8, "shadow": true },
-  "clock_style": { "digit_spacing": 2, "colon_blink": false, "align": "center" }
+  "foreground": {
+    "time_color": "#FDF6E3",
+    "date_color": "#93A1A1",
+    "accent_color": "#2AA198"
+  },
+  "layout": { "padding": 24, "spacing": 14, "corner_radius": 14, "shadow": true },
+  "clock_style": { "digit_spacing": 2, "colon_blink": true, "align": "center" }
 }
-

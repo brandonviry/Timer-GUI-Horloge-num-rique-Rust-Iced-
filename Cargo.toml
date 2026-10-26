@@ -1,6 +1,6 @@
 [package]
 name = "timer_gui"
-version = "0.1.0"
+version = "2.0.0"
 edition = "2021"
 description = "Horloge numérique GUI en Rust avec thèmes JSON et horloges monde"
 authors = ["VIRY Brandon <brandon.viry@gmail.com>"]

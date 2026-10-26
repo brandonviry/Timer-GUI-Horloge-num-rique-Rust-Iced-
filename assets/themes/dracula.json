@@ -1,12 +1,17 @@
 {
-  "name": "Dracula",
-  "background": { "kind": "solid", "color": "#282A36" },
+  "name": "Dracula Studio",
+  "background": {
+    "kind": "linear_gradient",
+    "color": "#282A36",
+    "from": "#191A23",
+    "to": "#2C2E3E",
+    "angle": 135
+  },
   "foreground": {
     "time_color": "#F8F8F2",
     "date_color": "#BD93F9",
     "accent_color": "#50FA7B"
   },
-  "layout": { "padding": 18, "spacing": 8, "corner_radius": 10, "shadow": true },
+  "layout": { "padding": 24, "spacing": 14, "corner_radius": 16, "shadow": true },
   "clock_style": { "digit_spacing": 2, "colon_blink": true, "align": "center" }
 }
-
